@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import VoiceCapture from "./VoiceCapture";
-import NucleusReact from "nucleus-react-js";
+import NucleusReact, { NucleusBox } from "nucleus-react-js";
 import { configApp } from "./App.config";
 import "./App.scss";
 
@@ -35,9 +35,7 @@ function App() {
         onVoiceTranscript={handleVoiceTranscript}
         onDeactivate={handleDeactivate}
       />
-      <div className="content example">
-        <h2>VoiceCapture Example</h2>
-
+      <NucleusBox className="example" title="VoiceCapture Example">
         <div className="content-actions">
           <div className="example-actions">
             <button
@@ -85,22 +83,21 @@ function App() {
             </select>
           </div>
         </div>
-      </div>
+      </NucleusBox>
 
       {transcript && (
-        <div className="content">
+        <NucleusBox title="Transcript Results">
           <div className="input-group">
-            <label htmlFor="voiceTextArea" className="input-label">
-              <h2>Transcript Results</h2>
-            </label>
             <textarea
+              id="voiceTextArea"
+              aria-label="Transcript results"
               className="input-field textarea"
               value={transcript}
               readOnly
               placeholder="Voice transcript will appear here..."
             />
           </div>
-        </div>
+        </NucleusBox>
       )}
     </NucleusReact>
   );
