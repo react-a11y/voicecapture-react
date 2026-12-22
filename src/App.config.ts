@@ -2,6 +2,7 @@ import pkg from "../package.json";
 
 export const configApp = {
   name: "voicecapture-react",
+  packageManagers: ['pnpm', 'yarn', 'bun'] as const,
   npm: "https://www.npmjs.com/package/voicecapture-react",
   github: "https://github.com/react-a11y/voicecapture-react",
   appVersion: pkg.version,
