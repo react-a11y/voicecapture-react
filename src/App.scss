@@ -1,5 +1,6 @@
 .example-actions {
-  width: 50%;
+  flex: 1;
+  min-width: 0;
   display: flex;
   gap: 20px;
   @media (max-width: 800px) {
@@ -10,15 +11,15 @@
 .content-actions {
   display: flex;
   gap: 20px;
-  button,
+  button {
+    flex: 1;
+  }
   .language {
-    width: 50%;
+    flex: 1;
+    min-width: 0;
   }
   @media (max-width: 800px) {
     flex-direction: column;
-    .language {
-      width: 100%;
-    }
   }
 }
 
