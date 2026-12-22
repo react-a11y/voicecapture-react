@@ -4,6 +4,7 @@ The `VoiceCapture` component is a React-based audio capture and transcription to
 
 ## Table of Contents
 - [Installation](#installation)
+- [Compatibility](#compatibility)
 - [Usage](#usage)
 - [Props](#props)
 - [Example](#example)
@@ -16,6 +17,17 @@ Install the component:
 ```bash
 npm install voicecapture-react
 ```
+
+## Compatibility
+
+| voicecapture-react | React |
+| --- | --- |
+| 0.3.x | 18.x / 19.x |
+| ≤ 0.2.x | 17.x / 18.x |
+
+Still on React 17? Install the previous version: `npm install voicecapture-react@0.2.0`.
+
+Development (this repository) requires Node.js `^22.22.3 || ^24.15.0`.
 
 ## Usage
 
@@ -81,7 +93,8 @@ function App() {
   const [start, setStart] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [lang, setLang] = useState("en");
-  const [mode, setMode] = useState<"fullscreen" | "float">("fullscreen");
+  const [mode, setMode] = useState("fullscreen");
+  const [clipboard, setClipboard] = useState(true);
 
   const handleVoiceTranscript = (text) => {
     setTranscript(text);
@@ -102,7 +115,7 @@ function App() {
         start={start}
         lang={lang}
         mode={mode}
-        clipboard={true}
+        clipboard={clipboard}
         onVoiceTranscript={handleVoiceTranscript}
         onDeactivate={handleDeactivate}
       />

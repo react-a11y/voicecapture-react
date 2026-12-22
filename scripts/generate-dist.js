@@ -25,7 +25,7 @@ const distPackageJson = {
   type: "module",
   keywords: pkg.keywords,
   peerDependencies: {
-    react: '^17.0.0 || ^18.0.0',
+    react: '^18.0.0 || ^19.0.0',
   },
   files: [
     'voicecapture-react.js',
@@ -37,9 +37,11 @@ const distPackageJson = {
   types: './voicecapture-react.d.ts',
   exports: {
     ".": {
+      "types": './voicecapture-react.d.ts',
       "import": './voicecapture-react.js',
-      "require": './voicecapture-react.js'
-    }
+      "default": './voicecapture-react.js'
+    },
+    "./package.json": "./package.json"
   }
 };
 

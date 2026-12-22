@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useRef, useState } from "react";
 import "./VoiceCapture.css";
-import { translates } from "./VoiceCapture.translate";
+import { translates } from "./VoiceCapture.translate.js";
 
 const translate: Record<string, Record<string, string>> = translates;
 
@@ -19,62 +19,8 @@ const VoiceCapture = ({
   const recognitionRef = useRef<any>(null);
   const textTipRef = useRef<HTMLParagraphElement | null>(null);
   const finalTranscriptRef = useRef<string>("");
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const errorOccurredRef = useRef<boolean>(false);
-
-  useEffect(() => {
-    if ("webkitSpeechRecognition" in window) {
-      const recognition = new (window as any).webkitSpeechRecognition();
-      recognition.continuous = false;
-      recognition.lang = lang;
-      recognition.interimResults = true;
-
-      recognition.onstart = () => {
-        setRecognizing(true);
-        updateText("speakNow");
-        setAnimationButton(true);
-        errorOccurredRef.current = false
-      };
-
-      recognition.onerror = (event: any) => {
-        console.error("Recognition error:", event.error);
-        setAnimationButton(false);
-        errorOccurredRef.current = true;
-        handleError(event.error);
-      };
-
-      recognition.onend = () => {
-        setRecognizing(false);
-        setAnimationButton(false);
-        if (finalTranscriptRef.current) {
-          updateText("");
-          onVoiceTranscript(finalTranscriptRef.current);
-        } else if (!errorOccurredRef.current) {
-          console.warn("Recognition stopped without result.");
-          updateText("noSpeech");
-        }
-        startTimeout();
-      };
-
-      recognition.onresult = handleResults;
-      recognitionRef.current = recognition;
-    } else {
-      console.warn(
-        "SpeechRecognition not supported, please update your browser."
-      );
-    }
-
-    return () => {
-      clearTimeout(timeoutRef.current!);
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, onVoiceTranscript]);
-
-  useEffect(() => {
-    clearTimeout(timeoutRef.current!);
-    start ? activateVoice() : deactivateVoice();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [start]);
 
   const activateVoice = () => {
     if (!recognizing && recognitionRef.current) {
@@ -157,6 +103,62 @@ const VoiceCapture = ({
   const startTimeout = () => {
     timeoutRef.current = setTimeout(deactivateVoice, 5000);
   };
+
+  useEffect(() => {
+    if ("webkitSpeechRecognition" in window) {
+      const recognition = new (window as any).webkitSpeechRecognition();
+      recognition.continuous = false;
+      recognition.lang = lang;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        setRecognizing(true);
+        updateText("speakNow");
+        setAnimationButton(true);
+        errorOccurredRef.current = false
+      };
+
+      recognition.onerror = (event: any) => {
+        console.error("Recognition error:", event.error);
+        setAnimationButton(false);
+        errorOccurredRef.current = true;
+        handleError(event.error);
+      };
+
+      recognition.onend = () => {
+        setRecognizing(false);
+        setAnimationButton(false);
+        if (finalTranscriptRef.current) {
+          updateText("");
+          onVoiceTranscript(finalTranscriptRef.current);
+        } else if (!errorOccurredRef.current) {
+          console.warn("Recognition stopped without result.");
+          updateText("noSpeech");
+        }
+        startTimeout();
+      };
+
+      recognition.onresult = handleResults;
+      recognitionRef.current = recognition;
+    } else {
+      console.warn(
+        "SpeechRecognition not supported, please update your browser."
+      );
+    }
+
+    return () => {
+      clearTimeout(timeoutRef.current!);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang, onVoiceTranscript]);
+
+  useEffect(() => {
+    clearTimeout(timeoutRef.current!);
+    // Syncs the `start` prop with the external SpeechRecognition API (start/stop + UI state)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    start ? activateVoice() : deactivateVoice();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [start]);
 
   return (
     <section

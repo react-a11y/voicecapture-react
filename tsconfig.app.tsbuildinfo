@@ -1,0 +1,1 @@
+{"root":["./src/app.config.ts","./src/app.tsx","./src/voicecapture.translate.ts","./src/voicecapture.tsx","./src/main-module.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/voicecapture-react.d.ts"],"version":"6.0.3"}
