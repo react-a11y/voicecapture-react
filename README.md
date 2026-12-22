@@ -17,6 +17,15 @@ Install the component:
 npm install voicecapture-react
 ```
 
+## Compatibility
+
+| voicecapture-react | React |
+| --- | --- |
+| 0.3.x | 18.x / 19.x |
+| ≤ 0.2.x | 17.x / 18.x |
+
+Still on React 17? Install the previous version: `npm install voicecapture-react@0.2.0`.
+
 ## Usage
 
 ```jsx
