@@ -15,26 +15,32 @@ export const configApp = {
     {
       name: 'Usage',
       language: 'tsx',
-      content: `import { useState } from "react";
+      content: `import { useState } from 'react';
 import VoiceCapture from 'voicecapture-react';
 
-const MyComponent = () => {
+function MyComponent() {
   const [start, setStart] = useState(false);
-  const handleTranscript = (transcript) => {
-    console.log("Transcript:", transcript);
-  };
+  const [transcript, setTranscript] = useState('');
 
   return (
-    <VoiceCapture
-      start={start}
-      lang="en"
-      clipboard={true}
-      mode="fullscreen"
-      onVoiceTranscript={handleTranscript}
-      onDeactivate={() => setStart(false)}
-    />
+    <>
+      <button type="button" onClick={() => setStart(true)}>
+        Start VoiceCapture
+      </button>
+
+      <VoiceCapture
+        start={start}
+        lang="en"
+        mode="fullscreen"
+        clipboard
+        onVoiceTranscript={setTranscript}
+        onDeactivate={() => setStart(false)}
+      />
+
+      {transcript && <p>{transcript}</p>}
+    </>
   );
-};`,
+}`,
     },
   ],
 }
